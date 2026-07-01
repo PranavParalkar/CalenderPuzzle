@@ -1,0 +1,429 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Calendar Puzzle — Component Styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Layout ─── */
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  gap: 40px;
+}
+
+/* ─── Header ─── */
+.header {
+  text-align: center;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.emoji {
+  font-size: 36px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #f0f0ff 0%, #a78bfa 50%, #67e8f9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: shimmer 6s ease-in-out infinite;
+}
+
+.subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.subtitle strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ─── Puzzle area ─── */
+.puzzleWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  animation: fadeInUp 0.7s ease-out 0.1s both;
+}
+
+.gridCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+}
+
+/* ─── Grid ─── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 72px);
+  grid-template-rows: repeat(6, 72px);
+  gap: 4px;
+}
+
+/* ─── Cell (base) ─── */
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  overflow: hidden;
+}
+
+.cell.selectable {
+  cursor: pointer;
+}
+
+.cell.selectable:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(129, 140, 248, 0.3);
+  transform: scale(1.04);
+  box-shadow: 0 0 16px rgba(129, 140, 248, 0.15);
+}
+
+.cell.selectable:active {
+  transform: scale(0.97);
+}
+
+/* ─── Date number ─── */
+.dateNumber {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: opacity 0.2s, transform 0.2s;
+  user-select: none;
+}
+
+/* ─── Blocked cells (empty, bottom-right) ─── */
+.cell.blocked {
+  background: rgba(255, 255, 255, 0.01);
+  border-color: rgba(255, 255, 255, 0.03);
+  cursor: default;
+}
+
+.blockedDot {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+/* ─── Covered cell (piece placed) ─── */
+.cell.covered {
+  border-color: rgba(255, 255, 255, 0.15);
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+
+.cell.covered::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ─── Target cell (the chosen date) ─── */
+.cell.target {
+  background: rgba(129, 140, 248, 0.08);
+  border-color: rgba(129, 140, 248, 0.3);
+  z-index: 2;
+}
+
+.cell.targetComplete {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+  --glow-color: var(--accent-glow);
+  border-color: rgba(129, 140, 248, 0.5);
+  background: rgba(129, 140, 248, 0.12);
+}
+
+.targetNumber {
+  font-size: 24px;
+  font-weight: 800;
+  color: #f0f0ff;
+  text-shadow: 0 0 20px var(--accent-glow);
+  user-select: none;
+}
+
+/* ─── Info panel ─── */
+.infoPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 200px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.infoPanelVisible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ─── Pieces legend ─── */
+.legendSection {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.piecesList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pieceItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: all 0.25s;
+}
+
+.pieceItem.pieceUsed {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pieceItem.pieceExcluded {
+  opacity: 0.35;
+  filter: grayscale(0.8);
+}
+
+.pieceName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.excludedBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(251, 113, 133, 0.8);
+  background: rgba(251, 113, 133, 0.1);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(251, 113, 133, 0.15);
+}
+
+/* ─── Reset button ─── */
+.resetButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+}
+
+.resetButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.resetButton:active {
+  transform: translateY(0);
+}
+
+/* ─── How It Works ─── */
+.howItWorks {
+  width: 100%;
+  text-align: center;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 180px;
+}
+
+.step p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.step p strong {
+  color: var(--text-primary);
+}
+
+.stepNumber {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(129, 140, 248, 0.12);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  color: #a78bfa;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stepDivider {
+  color: var(--text-muted);
+  font-size: 18px;
+  margin-top: -20px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 860px) {
+  .puzzleWrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .infoPanel {
+    transform: translateY(20px);
+    min-width: unset;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .infoPanelVisible {
+    transform: translateY(0);
+  }
+
+  .piecesList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pieceItem {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(6, 60px);
+    grid-template-rows: repeat(6, 60px);
+    gap: 3px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .steps {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stepDivider {
+    transform: rotate(90deg);
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+    padding: 32px 16px 48px;
+    gap: 28px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(6, 50px);
+    grid-template-rows: repeat(6, 50px);
+    gap: 3px;
+  }
+
+  .gridCard {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .dateNumber {
+    font-size: 16px;
+  }
+
+  .targetNumber {
+    font-size: 20px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .emoji {
+    font-size: 28px;
+  }
+}
