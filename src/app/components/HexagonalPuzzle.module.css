@@ -1,0 +1,239 @@
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  gap: 40px;
+}
+
+.header {
+  text-align: center;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.emoji {
+  font-size: 36px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #f0f0ff 0%, #a78bfa 50%, #67e8f9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.subtitle strong {
+  color: var(--text-primary);
+}
+
+.puzzleWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  animation: fadeInUp 0.7s ease-out 0.1s both;
+}
+
+.gridCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.gridContainer {
+  position: relative;
+}
+
+/* ─── Hex Base ─── */
+.hex {
+  position: absolute;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  background-color: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+  box-sizing: border-box;
+}
+
+.hexContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.hex.selectable {
+  cursor: pointer;
+}
+
+.hex.selectable:hover {
+  transform: scale(1.08);
+  background-color: rgba(255, 255, 255, 0.1);
+  z-index: 10;
+}
+
+.hex.covered {
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  z-index: 5;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+}
+
+/* ─── Target Cell ─── */
+.hex.target {
+  background-color: rgba(129, 140, 248, 0.15);
+  z-index: 20;
+}
+.hex.targetComplete {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+  --glow-color: var(--accent-glow);
+  background-color: rgba(129, 140, 248, 0.3);
+}
+
+.targetNumber {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.dateNumber {
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  user-select: none;
+}
+
+/* ─── Blocked (Empty bottom right) ─── */
+.hex.blocked {
+  background-color: transparent !important;
+}
+.blockedDot {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Info Panel ─── */
+.infoPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 200px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.infoPanelVisible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.legendSection {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.piecesList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pieceItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 10px;
+}
+.pieceItem.pieceUsed {
+  background: rgba(255, 255, 255, 0.03);
+}
+.pieceItem.pieceExcluded {
+  opacity: 0.35;
+  filter: grayscale(0.8);
+}
+
+.pieceName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.excludedBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(251, 113, 133, 0.8);
+  background: rgba(251, 113, 133, 0.1);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(251, 113, 133, 0.15);
+}
+
+.resetButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.resetButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 860px) {
+  .puzzleWrapper { flex-direction: column; align-items: center; }
+  .infoPanel { transform: translateY(20px); width: 100%; max-width: 480px; }
+  .infoPanelVisible { transform: translateY(0); }
+  .piecesList { flex-direction: row; flex-wrap: wrap; }
+}

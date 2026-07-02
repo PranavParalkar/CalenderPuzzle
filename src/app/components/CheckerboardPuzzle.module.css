@@ -1,0 +1,256 @@
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  gap: 40px;
+}
+
+.header {
+  text-align: center;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.emoji {
+  font-size: 36px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #f0f0ff 0%, #a78bfa 50%, #67e8f9 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.subtitle strong {
+  color: var(--text-primary);
+}
+
+.puzzleWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  animation: fadeInUp 0.7s ease-out 0.1s both;
+}
+
+.gridCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 72px);
+  grid-template-rows: repeat(6, 72px);
+  gap: 0px; /* No gap so borders connect perfectly */
+}
+
+/* ─── Cell base ─── */
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+  box-sizing: border-box;
+}
+
+/* ─── Checkerboard pattern on empty board ─── */
+.boardBlack {
+  background-color: rgba(30, 30, 36, 0.6);
+}
+.boardWhite {
+  background-color: rgba(240, 240, 255, 0.05);
+}
+
+.cell.selectable {
+  cursor: pointer;
+}
+.cell.selectable:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 16px rgba(129, 140, 248, 0.2);
+  z-index: 10;
+}
+
+/* ─── Covered Cell ─── */
+.cell.covered {
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  z-index: 5;
+}
+
+/* Add a light color tint overlay for pieces */
+.pieceTint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dateNumber {
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  z-index: 2;
+  user-select: none;
+}
+.boardWhite .dateNumber {
+  color: rgba(255,255,255,0.3); /* slightly darker text on light squares */
+}
+
+/* ─── Target Cell ─── */
+.cell.target {
+  z-index: 20;
+}
+.cell.targetComplete {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+  --glow-color: var(--accent-glow);
+  background: rgba(129, 140, 248, 0.2);
+  border: 2px solid rgba(129, 140, 248, 0.5) !important;
+}
+.targetNumber {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 20px var(--accent-glow);
+  z-index: 21;
+}
+
+/* ─── Blocked (Empty bottom right) ─── */
+.cell.blocked {
+  background: transparent !important;
+  border: none !important;
+}
+.blockedDot {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Info Panel ─── */
+.infoPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 220px;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.infoPanelVisible {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.legendSection {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.piecesList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pieceItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 10px;
+}
+.pieceItem.pieceUsed {
+  background: rgba(255, 255, 255, 0.03);
+}
+.pieceItem.pieceExcluded {
+  opacity: 0.35;
+  filter: grayscale(0.8);
+}
+
+.pieceName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.excludedBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(251, 113, 133, 0.8);
+  background: rgba(251, 113, 133, 0.1);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(251, 113, 133, 0.15);
+}
+
+.resetButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.resetButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 860px) {
+  .puzzleWrapper { flex-direction: column; align-items: center; }
+  .infoPanel { transform: translateY(20px); width: 100%; max-width: 480px; }
+  .infoPanelVisible { transform: translateY(0); }
+  .piecesList { flex-direction: row; flex-wrap: wrap; }
+  .grid { grid-template-columns: repeat(6, 60px); grid-template-rows: repeat(6, 60px); }
+}
+@media (max-width: 420px) {
+  .grid { grid-template-columns: repeat(6, 50px); grid-template-rows: repeat(6, 50px); }
+  .gridCard { padding: 16px; }
+}

@@ -172,7 +172,7 @@ export default function CalendarPuzzle() {
 
                 const cellClasses = [
                   styles.cell,
-                  isBlocked ? styles.blocked : '',
+                  (isBlocked && !isCovered) ? styles.blocked : '',
                   isTarget ? styles.target : '',
                   isCovered ? styles.covered : '',
                   isComplete && isTarget ? styles.targetComplete : '',
@@ -201,7 +201,7 @@ export default function CalendarPuzzle() {
                     {!isBlocked && !isCovered && !isTarget && (
                       <span className={styles.dateNumber}>{date}</span>
                     )}
-                    {isBlocked && (
+                    {(isBlocked && !isCovered) && (
                       <span className={styles.blockedDot}>·</span>
                     )}
                   </div>
