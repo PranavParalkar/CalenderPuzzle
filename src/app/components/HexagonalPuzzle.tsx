@@ -2,10 +2,13 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import styles from './HexagonalPuzzle.module.css';
-import { SOLUTIONS, PUZZLE_PIECES, PIECE_SHAPES } from '../lib/precomputed-hexagonal';
+import { SOLUTIONS, PUZZLE_PIECES, PIECE_SHAPES, REMOVED_CELLS } from '../lib/precomputed-hexagonal';
 
 const ROWS = 6;
 const COLS = 6;
+
+// Cells with no date are removed from the board entirely (variant rule).
+const REMOVED_SET = new Set(REMOVED_CELLS.map(([r, c]) => `${r},${c}`));
 
 // Hex Math (Pointy Topped)
 const HEX_SIZE = 30; // Radius
@@ -179,7 +182,7 @@ export default function HexagonalPuzzle() {
         <p className={styles.subtitle}>
           {selectedDate
             ? <>Solution for day <strong>{selectedDate}</strong></>
-            : 'Select a date. 7 Penthexes will interlock to cover the grid!'}
+            : 'Select a date. 6 of 7 penthexes cover the 30 cells around it!'}
         </p>
       </header>
 
@@ -188,10 +191,12 @@ export default function HexagonalPuzzle() {
           <div className={styles.gridContainer} style={{ width: boardWidth, height: boardHeight }}>
             {Array.from({ length: ROWS }, (_, r) =>
               Array.from({ length: COLS }, (_, c) => {
+                const key = `${r},${c}`;
+                // Removed cells (no date) are not part of the board — skip them.
+                if (REMOVED_SET.has(key)) return null;
                 const date = dateAt(r, c);
                 const isBlocked = date === 0;
                 const isTarget = date === selectedDate;
-                const key = `${r},${c}`;
                 const pieceName = cellPiece.get(key);
                 const isCovered = !!pieceName;
                 
